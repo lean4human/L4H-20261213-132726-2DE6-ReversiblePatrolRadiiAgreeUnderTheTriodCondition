@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-132726-2DE6-ReversiblePatrolRadiiAgreeUnderTheTriodCondition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1727fc0ae7219e302b5db1b47f29e50131eb66ef1300de067b3eb712e423a4a5",
+      "source": {
+        "revision": "51eeb479b2aafd49aec8ad21f263eae9b62ce76c",
+        "path": "README.md",
+        "sha256": "ed9df75e0304c52d0131e793a2e7a02ed5358146236215c70970d1c5229b0ba3",
+        "authors": [
+          "Wit Kowal"
+        ],
+        "locator": "arXiv:2612.04414v3, page 5, Section 4, first paragraph",
+        "prior_credit": "Wit Kowal posed the question. The later formal counterexample is recorded in Almost-sure reversible patrol on a four-arm tree."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite tree. A cop announces a finite walk in $G$ as a patrol and starts at its first vertex. A robber who knows the patrol then chooses a starting vertex. In each round the robber stays put or takes one edge of $G$ before the cop moves. The cop stays put or moves one step forward or backward along the patrol, within the bounds of the walk. The cop has no information about the robber's position. The robber sees the cop's current vertex and learns the cop's next move only when it is made. For a capture radius $\\rho\\in\\mathbb{N}$, capture occurs if the two players are at graph distance at most $\\rho$ at placement or after either player's move.\n\nWrite $\\tilde{\\rho}(G)$ for the least radius at which the cop can guarantee eventual capture, and $\\tilde{\\rho}_1(G)$ for the least radius at which the cop can ensure eventual capture with probability one.\n\nAn induced triod $T$ in $G$ is an induced tree with three leaves and a unique vertex of degree three, its origin. Its size $\\ell_3(T)$ is the distance from the origin to the closest leaf. Its eccentricity in $G$ is\n$$\n\\operatorname{ecc}_G(T) = \\max_{u\\in V(G)} \\min_{v\\in V(T)} d_G(u,v).\n$$\nLet $\\mathcal{L}_G$ be the largest size of an induced triod in $G$. Among the induced triods of size $\\mathcal{L}_G$, let $t_G$ be the minimum eccentricity in $G$. If $G$ is a path, set both parameters to zero.\n\nDoes every such tree with\n$$\n\\left\\lfloor\\frac{t_G}{2}\\right\\rfloor = \\left\\lfloor\\frac{\\mathcal{L}_G}{2}\\right\\rfloor\n$$\nsatisfy $\\tilde{\\rho}_1(G)=\\tilde{\\rho}(G)$?",
+          "title": "Do the minimum capture radii agree for reversible patrols on trees?",
+          "value": "A formal statement fixes the players’ information and the order of the two triod optimizations, so an equality claim or a counterexample can be checked against the same rules."
+        },
+        "zh": {
+          "statement": "设 $G$ 为一棵有限树。警察预先公布 $G$ 中的一条有限游走作为巡逻路线，并从游走的首顶点出发。强盗知道路线，随后选择起点。每轮由强盗先行动，可以原地停留或沿 $G$ 的一条边移动。警察随后原地停留，或在游走的范围内沿巡逻路线向前或向后走一步。警察始终不知道强盗的位置。强盗看得到警察当前所在顶点，要等警察行动后才知道其下一步。给定捕获半径 $\\rho\\in\\mathbb{N}$，若初始放置时或任一方行动后双方的图距离不超过 $\\rho$，即发生捕获。\n\n记 $\\tilde{\\rho}(G)$ 为警察能保证最终捕获的最小半径，记 $\\tilde{\\rho}_1(G)$ 为警察能以概率一最终捕获的最小半径。\n\n$G$ 中的诱导三叉树 $T$ 是恰有三个叶子且只有一个度数为三的顶点的诱导子树。这个三度顶点称为中心。三叉大小 $\\ell_3(T)$ 是中心到最近叶子的距离。$T$ 在 $G$ 中的偏心距为\n$$\n\\operatorname{ecc}_G(T) = \\max_{u\\in V(G)} \\min_{v\\in V(T)} d_G(u,v).\n$$\n令 $\\mathcal{L}_G$ 为 $G$ 中诱导三叉树的最大大小。仅在大小为 $\\mathcal{L}_G$ 的诱导三叉树中取偏心距的最小值，记为 $t_G$。若 $G$ 是一条路径，则约定两个参数都为零。\n\n对于每一棵满足\n$$\n\\left\\lfloor\\frac{t_G}{2}\\right\\rfloor = \\left\\lfloor\\frac{\\mathcal{L}_G}{2}\\right\\rfloor\n$$\n的树，是否都有 $\\tilde{\\rho}_1(G)=\\tilde{\\rho}(G)$？",
+          "title": "树上可逆巡逻的最小捕获半径是否相等？",
+          "value": "形式化题面明确双方能获得的信息和三叉参数的两步优化顺序，使等式证明或反例都能按同一规则核验。"
+        }
+      }
+    }
+  }
 }
