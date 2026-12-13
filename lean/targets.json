@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1727fc0ae7219e302b5db1b47f29e50131eb66ef1300de067b3eb712e423a4a5",
-      "source": {
-        "revision": "51eeb479b2aafd49aec8ad21f263eae9b62ce76c",
-        "path": "README.md",
-        "sha256": "ed9df75e0304c52d0131e793a2e7a02ed5358146236215c70970d1c5229b0ba3",
-        "authors": [
-          "Wit Kowal"
-        ],
-        "locator": "arXiv:2612.04414v3, page 5, Section 4, first paragraph",
-        "prior_credit": "Wit Kowal posed the question. The later formal counterexample is recorded in Almost-sure reversible patrol on a four-arm tree."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite tree. A cop announces a finite walk in $G$ as a patrol and starts at its first vertex. A robber who knows the patrol then chooses a starting vertex. In each round the robber stays put or takes one edge of $G$ before the cop moves. The cop stays put or moves one step forward or backward along the patrol, within the bounds of the walk. The cop has no information about the robber's position. The robber sees the cop's current vertex and learns the cop's next move only when it is made. For a capture radius $\\rho\\in\\mathbb{N}$, capture occurs if the two players are at graph distance at most $\\rho$ at placement or after either player's move.\n\nWrite $\\tilde{\\rho}(G)$ for the least radius at which the cop can guarantee eventual capture, and $\\tilde{\\rho}_1(G)$ for the least radius at which the cop can ensure eventual capture with probability one.\n\nAn induced triod $T$ in $G$ is an induced tree with three leaves and a unique vertex of degree three, its origin. Its size $\\ell_3(T)$ is the distance from the origin to the closest leaf. Its eccentricity in $G$ is\n$$\n\\operatorname{ecc}_G(T) = \\max_{u\\in V(G)} \\min_{v\\in V(T)} d_G(u,v).\n$$\nLet $\\mathcal{L}_G$ be the largest size of an induced triod in $G$. Among the induced triods of size $\\mathcal{L}_G$, let $t_G$ be the minimum eccentricity in $G$. If $G$ is a path, set both parameters to zero.\n\nDoes every such tree with\n$$\n\\left\\lfloor\\frac{t_G}{2}\\right\\rfloor = \\left\\lfloor\\frac{\\mathcal{L}_G}{2}\\right\\rfloor\n$$\nsatisfy $\\tilde{\\rho}_1(G)=\\tilde{\\rho}(G)$?",
@@ -35,7 +23,43 @@
           "title": "树上可逆巡逻的最小捕获半径是否相等？",
           "value": "形式化题面明确双方能获得的信息和三叉参数的两步优化顺序，使等式证明或反例都能按同一规则核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "无诱导三叉的有限树为路径，单点也在内，两参数约为零。巡逻可在端点停留或向内走，零长巡逻合法。起点与两次单方行动都检查距离。四臂树的两参数都为二，两个折半取整值都为一。",
+        "correspondence": {
+          "conclusion": "目标问取整相等条件下，每棵树的概率一捕获最小半径是否等于保证捕获最小半径。固定后续反例在这一条件内给出严格分离。",
+          "correspondence": "英文冻结 README 与管理员记录中的英文题面、假设和来源逐字一致。管理员记录中的中文保留相同的域、量词、优化次序、捕获阈值和等式。双语的实质公式相同，行内变量在中文语序中的位置可不同。",
+          "definitions": "第 1.2 节给出诱导三叉树、大小和偏心距，第 1.3 节给出公开的可逆巡逻及捕获规则。第 2、3 节定义两种最小半径，第 3 节在最大大小的三叉树中取最小偏心距。",
+          "hypotheses": "有限树、两项三叉参数的顺序优化，以及参数折半取整相等构成目标的树和参数条件。两个 IsLeast 前提把已命名的自然数绑定到各自的最小半径。",
+          "reviewer": "site-review-mQmMIPy2Wm7Hja_oprkA9v-8oaKdw6RrH8QhaLQJ11M",
+          "scope": "取整严格不等时的严格半径不等是原文已知背景。由 t_G ≤ L_G，取整相等也可写成两参数相等，或偏心距少一且大小为奇数。四臂树落在两参数相等的分支，证明全称命题为假。奇数且少一分支的普遍行为和所有树上概率一半径的完整公式仍超出这一反例的结论。",
+          "source_statement": "arXiv:2612.04414v3 第 5 页第 4 节首段见 primary.txt 第 235–238 行。第 236 行先处理取整后严格不等的情形，第 237–238 行询问取整后相等的树上两种最小半径是否相等。"
+        },
+        "dependencies": "冻结坐标为修订 1、提交 51eeb479b2aafd49aec8ad21f263eae9b62ce76c。目标 SHA-256 与固定坐标一致。目标定义与 model.lean 去除包装及重命名后相同，主命题与 upstream.lean 第 925–930 行同形。第 933–944 行的否证来自固定 trureturing 快照。题仓负责正式编译。",
+        "domains": "量化所有有限非空无向简单树。Fintype 提供有限顶点，IsTree 提供连通和无环，DecidableEq 与 DecidableRel 提供有限图判定。巡逻是有限索引段内的逐边游走，游戏回合可无限延伸，半径允许自然数零。",
+        "evidence": {
+          "audit_sha256": "5bccf4ff6409449a6be0ab0b36c8ba0e23830ab9721ab843f3a6da8e006ca07a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5a358044ddeeda8e6e66b4982165469ff2f6a7cdccf49bfcfc6ad4323bb450f"
+        },
+        "nonvacuity": "路径可用从端点出发的单向巡逻在半径零保证捕获。一般有限树可用足以覆盖全树的半径在放置时保证捕获，概率一版可取单点分布，所以两种半径集合都有最小元。有三叉时，有限的非空候选集保证两步最值均能取到。",
+        "preparer": "site-publication-51eeb479b2aafd49aec8ad21f263eae9b62ce76c",
+        "reviewer": "site-review-mQmMIPy2Wm7Hja_oprkA9v-8oaKdw6RrH8QhaLQJ11M",
+        "source_sha256": "ed9df75e0304c52d0131e793a2e7a02ed5358146236215c70970d1c5229b0ba3",
+        "target_digest": "1727fc0ae7219e302b5db1b47f29e50131eb66ef1300de067b3eb712e423a4a5"
+      },
+      "source": {
+        "authors": [
+          "Wit Kowal"
+        ],
+        "locator": "arXiv:2612.04414v3, page 5, Section 4, first paragraph",
+        "path": "README.md",
+        "prior_credit": "Wit Kowal posed the question. The later formal counterexample is recorded in Almost-sure reversible patrol on a four-arm tree.",
+        "revision": "51eeb479b2aafd49aec8ad21f263eae9b62ce76c",
+        "sha256": "ed9df75e0304c52d0131e793a2e7a02ed5358146236215c70970d1c5229b0ba3"
+      },
+      "state": "ready",
+      "target_digest": "1727fc0ae7219e302b5db1b47f29e50131eb66ef1300de067b3eb712e423a4a5"
     }
   }
 }
